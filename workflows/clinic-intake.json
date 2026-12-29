@@ -1,0 +1,473 @@
+{
+  "name": "Review only - clinic-intake",
+  "active": false,
+  "nodes": [
+    {
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -688,
+        0
+      ],
+      "parameters": {},
+      "id": "a063643b-1165-4273-a8ec-a80030db04d0",
+      "disabled": true
+    },
+    {
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        848,
+        336
+      ],
+      "parameters": {},
+      "id": "1839113e-d3a2-414d-ae5e-b2834c4bd4d8",
+      "disabled": true
+    },
+    {
+      "name": "Ollama Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        672
+      ],
+      "parameters": {},
+      "id": "344729ba-3a15-4049-bfe2-d6b42de6aec1",
+      "disabled": true
+    },
+    {
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        560
+      ],
+      "parameters": {},
+      "id": "89dd4e75-046a-4f23-9673-b0c6a1a1c459",
+      "disabled": true
+    },
+    {
+      "name": "Call 'My workflow'",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        560
+      ],
+      "parameters": {},
+      "id": "1859d026-5f4a-48f8-908a-53b504ae7e10",
+      "disabled": true
+    },
+    {
+      "name": "Send template",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -688,
+        -224
+      ],
+      "parameters": {},
+      "id": "c56a9d26-a523-4c20-9b69-02ded838a044",
+      "disabled": true
+    },
+    {
+      "name": "WhatsApp Trigger",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        336
+      ],
+      "parameters": {},
+      "id": "5171f1c5-a1d0-4fbd-9a1d-c893085dbad4",
+      "disabled": true
+    },
+    {
+      "name": "Send message",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1376,
+        336
+      ],
+      "parameters": {},
+      "id": "2bbc708f-e238-4ac8-98de-abe436f094db",
+      "disabled": true
+    },
+    {
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -464,
+        336
+      ],
+      "parameters": {},
+      "id": "9e14cc2b-382e-4411-9341-94a7aeb365f7",
+      "disabled": true
+    },
+    {
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        336
+      ],
+      "parameters": {},
+      "id": "79bc8220-10d7-4b6a-aa60-d0d4e5f5e9e5",
+      "disabled": true
+    },
+    {
+      "name": "Update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        336
+      ],
+      "parameters": {},
+      "id": "0ad05b66-fead-424c-b9cb-d249b279a0aa",
+      "disabled": true
+    },
+    {
+      "name": "Patient_Record",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -240,
+        336
+      ],
+      "parameters": {},
+      "id": "09ae6a80-4fea-4943-afb7-1fbe286203f0",
+      "disabled": true
+    },
+    {
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        336
+      ],
+      "parameters": {},
+      "id": "a34bed08-f7a6-49b9-9f36-d6838b40b25b",
+      "disabled": true
+    },
+    {
+      "name": "Clinic knowledge lookup",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        560
+      ],
+      "parameters": {},
+      "id": "3a29300d-6406-4473-b66d-2788c772d0f0",
+      "disabled": true
+    },
+    {
+      "name": "Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        800,
+        560
+      ],
+      "parameters": {},
+      "id": "c97ebab4-25e8-4378-918e-dd39294c6574",
+      "disabled": true
+    },
+    {
+      "name": "Append-Patient Record",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1056,
+        560
+      ],
+      "parameters": {},
+      "id": "25f3ac08-d851-48e8-bf27-5139729333ec",
+      "disabled": true
+    },
+    {
+      "name": "AI Agent1",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2016,
+        320
+      ],
+      "parameters": {},
+      "id": "54b393b0-ec64-436c-85f7-ef1ab128023a",
+      "disabled": true
+    },
+    {
+      "name": "Google Gemini Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        2016,
+        528
+      ],
+      "parameters": {},
+      "id": "241cf3e8-8a83-4f98-8e34-955dee95ffd7",
+      "disabled": true
+    },
+    {
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1776,
+        336
+      ],
+      "parameters": {},
+      "id": "1bc22365-bd91-4007-984a-00260c7815ed",
+      "disabled": true
+    },
+    {
+      "name": "Customer_Summary lookup",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1600,
+        336
+      ],
+      "parameters": {},
+      "id": "8158824d-55fa-411a-a590-2a6c038bc931",
+      "disabled": true
+    },
+    {
+      "name": "Summary_Update",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2400,
+        320
+      ],
+      "parameters": {},
+      "id": "c0f2b24c-fed5-4261-966b-dfcfb1ad87ee",
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        []
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'My workflow'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Patient_Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Patient_Record": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clinic knowledge lookup": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append-Patient Record": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message": {
+      "main": [
+        [
+          {
+            "node": "Customer_Summary lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Summary_Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer_Summary lookup": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "pinData": {}
+}

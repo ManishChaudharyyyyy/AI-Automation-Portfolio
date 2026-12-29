@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel discovery | Manish Chaudhary</title>
+<style>
+*{box-sizing:border-box} body{margin:7vh auto;padding:0 5%;max-width:1120px;background:#f4f4ee;color:#102f2c;font:17px/1.55 system-ui}
+small,b{color:#086753;font-weight:700}h1{font-size:clamp(36px,6vw,70px);letter-spacing:-.055em;line-height:1;margin:24px 0}
+form,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;margin:25px 0}
+select,input,article,button{font:inherit;border:1px solid #b9ccc5;border-radius:10px;padding:12px;background:white;color:inherit;width:100%}
+article{padding:22px}button{background:#104b41;color:white;cursor:pointer;width:auto}p{max-width:690px}h2{margin:5px 0}label{font-size:15px}input,select{display:block;margin-top:6px}
+</style>
+<small>MANISH CHAUDHARY &nbsp; / &nbsp; AUTOMATION PORTFOLIO</small>
+<h1>Find the opening hook</h1>
+<p>Explore four fictional Reels and one duplicate. Compare what viewers see and hear in the first three seconds. This offline reconstruction uses prewritten transcripts, frame text and format labels.</p>
+<form id="filters"><label>Category<select id="category"><option>beauty</option><option>fitness</option></select></label>
+<label>Hashtag<input id="tag" placeholder="Try #lipcare or #mobility"></label><label>Minimum views<input type="number" id="minimum" min="0" value="10000"></label></form>
+<strong id="count" aria-live="polite"></strong><section id="results"></section><button id="save">Download sample Airtable JSON</button>
+<script src="demo.js"></script><script>
+const el=id=>document.getElementById(id)
+let records
+function render(){
+records=shortlist([...samples,samples[0]],el('category').value,el('tag').value,Math.max(0,Number(el('minimum').value)))
+el('count').textContent=records.length?records.length+' unique matches':'No matches. Clear the hashtag or lower the minimum views.'
+el('results').replaceChildren()
+for(const {fields:f} of records){
+const card=document.createElement('article')
+for(const [type,value] of [['small',f.Reel+' / '+f.Format],['h2',f.Creator],['div',f.Views.toLocaleString()+' views'],['b','On screen'],['p',f['On screen']||'No opening text'],['b','Spoken'],['p',f.Spoken||'No opening speech']]){
+const node=document.createElement(type);node.textContent=value;card.append(node)}
+el('results').append(card)}
+el('save').disabled=!records.length}
+el('filters').oninput=render;el('filters').onsubmit=e=>e.preventDefault()
+el('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({records},null,2)],{type:'application/json'}));a.download='shortlist.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+render()
+</script></html>

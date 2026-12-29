@@ -1,0 +1,514 @@
+{
+  "name": "Review only - creator-discovery",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        256,
+        576
+      ],
+      "parameters": {},
+      "id": "d2168f3b-7b75-4c43-9ca4-f4e23a60be99",
+      "disabled": true
+    },
+    {
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        576
+      ],
+      "parameters": {},
+      "id": "4e24be9e-41e4-42fa-b4a0-b8c80862c650",
+      "disabled": true
+    },
+    {
+      "name": "Read Config",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        704,
+        576
+      ],
+      "parameters": {},
+      "id": "32214ba2-aff4-4d1b-9858-2f87cd701226",
+      "disabled": true
+    },
+    {
+      "name": "Parse Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        576
+      ],
+      "parameters": {},
+      "id": "4e43fe54-a4e6-4c60-890b-2468acd4d299",
+      "disabled": true
+    },
+    {
+      "name": "Read Existing Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1136,
+        576
+      ],
+      "parameters": {},
+      "id": "275bb55c-c46f-41eb-aa9e-0fda5c00bc21",
+      "disabled": true
+    },
+    {
+      "name": "Read Search Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1360,
+        576
+      ],
+      "parameters": {},
+      "id": "4a628390-391e-4aa6-88ff-9f4505c04abf",
+      "disabled": true
+    },
+    {
+      "name": "Plan Run",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1584,
+        576
+      ],
+      "parameters": {},
+      "id": "0e5aadba-5487-43e3-a8e4-863627289625",
+      "disabled": true
+    },
+    {
+      "name": "Mode is brave?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        576
+      ],
+      "parameters": {},
+      "id": "09cd6b4e-1d0d-43e0-b832-ce671ddc5644",
+      "disabled": true
+    },
+    {
+      "name": "Mode is manual?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2016,
+        784
+      ],
+      "parameters": {},
+      "id": "2573b4c7-8465-44c9-8fe6-6ac93a220632",
+      "disabled": true
+    },
+    {
+      "name": "Stopped",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2240,
+        912
+      ],
+      "parameters": {},
+      "id": "b9b00e03-6a34-4ac6-9ebd-384831526393",
+      "disabled": true
+    },
+    {
+      "name": "Split Queries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        432
+      ],
+      "parameters": {},
+      "id": "44c0649d-8d9c-401b-b86e-3bd00ec54e32",
+      "disabled": true
+    },
+    {
+      "name": "Brave Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2240,
+        432
+      ],
+      "parameters": {},
+      "id": "f67a0a34-48f5-4dce-a4ec-f896e732d89b",
+      "disabled": true
+    },
+    {
+      "name": "Rate Limit Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2464,
+        432
+      ],
+      "parameters": {},
+      "id": "0dabda43-6c4c-4f86-a5a2-e1531352d5f5",
+      "disabled": true
+    },
+    {
+      "name": "Prepare Parse Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2688,
+        432
+      ],
+      "parameters": {},
+      "id": "abeae854-61cc-4a7b-b0d4-8236153a841f",
+      "disabled": true
+    },
+    {
+      "name": "Parse Results",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2896,
+        432
+      ],
+      "parameters": {},
+      "id": "ddce4a29-6092-48c3-a237-51057aa1696e",
+      "disabled": true
+    },
+    {
+      "name": "Read Manual_Import",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2240,
+        672
+      ],
+      "parameters": {},
+      "id": "df47fbd3-3aa0-468c-809c-b7371bd9f335",
+      "disabled": true
+    },
+    {
+      "name": "Normalize Manual",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2464,
+        672
+      ],
+      "parameters": {},
+      "id": "15317c6f-5e40-4570-927c-5be2e89b07e8",
+      "disabled": true
+    },
+    {
+      "name": "Dedup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        576
+      ],
+      "parameters": {},
+      "id": "c0caaece-697e-431b-a913-cf7448852ff7",
+      "disabled": true
+    },
+    {
+      "name": "Only Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3344,
+        464
+      ],
+      "parameters": {},
+      "id": "2789524e-1559-446c-9e3f-942283367ef5",
+      "disabled": true
+    },
+    {
+      "name": "Only Log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3344,
+        688
+      ],
+      "parameters": {},
+      "id": "cc66d483-ba24-4dcd-bd5d-1c6f27bddf9d",
+      "disabled": true
+    },
+    {
+      "name": "Save New Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3568,
+        464
+      ],
+      "parameters": {},
+      "id": "77cd83bb-3384-41c5-b308-65788876d895",
+      "disabled": true
+    },
+    {
+      "name": "Save Search Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3568,
+        688
+      ],
+      "parameters": {},
+      "id": "2ee21f83-eb0f-47ad-b889-97f33db8448a",
+      "disabled": true
+    },
+    {
+      "name": "Note 22",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        256,
+        304
+      ],
+      "parameters": {},
+      "id": "66a5f2fd-0063-4c6f-b7de-80d6a1bc6436",
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Config": {
+      "main": [
+        [
+          {
+            "node": "Parse Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Config": {
+      "main": [
+        [
+          {
+            "node": "Read Existing Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Existing Leads": {
+      "main": [
+        [
+          {
+            "node": "Read Search Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Search Log": {
+      "main": [
+        [
+          {
+            "node": "Plan Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan Run": {
+      "main": [
+        [
+          {
+            "node": "Mode is brave?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mode is brave?": {
+      "main": [
+        [
+          {
+            "node": "Split Queries",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mode is manual?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mode is manual?": {
+      "main": [
+        [
+          {
+            "node": "Read Manual_Import",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stopped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Queries": {
+      "main": [
+        [
+          {
+            "node": "Brave Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Brave Search": {
+      "main": [
+        [
+          {
+            "node": "Rate Limit Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate Limit Wait": {
+      "main": [
+        [
+          {
+            "node": "Prepare Parse Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Parse Payload": {
+      "main": [
+        [
+          {
+            "node": "Parse Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Results": {
+      "main": [
+        [
+          {
+            "node": "Dedup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Manual_Import": {
+      "main": [
+        [
+          {
+            "node": "Normalize Manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Manual": {
+      "main": [
+        [
+          {
+            "node": "Dedup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dedup": {
+      "main": [
+        [
+          {
+            "node": "Only Leads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Only Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Leads": {
+      "main": [
+        [
+          {
+            "node": "Save New Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Log": {
+      "main": [
+        [
+          {
+            "node": "Save Search Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "pinData": {}
+}

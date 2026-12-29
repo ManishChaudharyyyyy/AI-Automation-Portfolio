@@ -1,0 +1,57 @@
+{
+  "name": "Review only - staff-alert",
+  "active": false,
+  "nodes": [
+    {
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "id": "b3ed59d0-9a2e-41a3-96df-54e46b3fc495",
+      "disabled": true
+    },
+    {
+      "name": "Send message",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {},
+      "id": "27ef512a-3ed6-4d1b-80d1-7c4dc5603254",
+      "disabled": true
+    },
+    {
+      "name": "Send template",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        368,
+        144
+      ],
+      "parameters": {},
+      "id": "bfe8098c-650e-4971-8687-f95db6db84fd",
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Send template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "pinData": {}
+}
